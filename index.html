@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mengji × YIERBUBU — настольный питомец</title>
+  </head>
+  <body>
+    <main class="bear-app">
+      <header class="scene-header">
+        <h1>Иэр и Бубу печатают на клавиатуре</h1>
+        <fieldset id="characters">
+          <legend class="visually-hidden">Выбор персонажа</legend>
+          <label><input type="radio" name="character" value="一二" checked /><span>Иэр</span></label>
+          <label><input type="radio" name="character" value="布布" /><span>Бубу</span></label>
+        </fieldset>
+        <label class="projection-setting"><input id="pet-key-projection" type="checkbox"> Проекция клавиш</label>
+        <label class="layout-setting">
+          Раскладка клавиатуры
+          <select id="pet-keyboard-layout">
+            <option value="87" selected>87 клавиш</option>
+            <option value="98">98 клавиш</option>
+            <option value="104">104 клавиши</option>
+            <option value="108">108 клавиш</option>
+          </select>
+        </label>
+      </header>
+      <div class="scene-stage">
+        <canvas id="bear-scene" width="600" height="500" role="img" aria-label="Иэр сидит перед клавиатурой и мышью">
+          Для анимации Иэр и Бубу нужна поддержка Canvas в браузере.
+        </canvas>
+        <div id="key-projections" aria-hidden="true"></div>
+        <button id="rest-reminder-acknowledge" type="button" hidden><span class="visually-hidden">Потянуться!</span></button>
+      </div>
+      <p class="bear-hint">Двигайте мышью, печатайте, нажимайте на клавиши, тяните за макушку, чтобы погладить, или потяните за левую щёчку, чтобы ущипнуть</p>
+      <p id="press-status" class="visually-hidden" role="status"></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru" data-expand="right">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Быстрое меню питомца</title>
+  <script type="module" src="/src/petMenu.ts"></script>
+</head>
+<body>
+  <div class="menu-stage" id="menu-stage">
+    <div role="menu" aria-label="Быстрое меню питомца" class="menu-panel menu-root" id="menu-root">
+      <button role="menuitem" type="button" data-action="settings">Настройки…</button>
+      <hr>
+      <button role="menuitem" type="button" data-action="switchCharacter" id="switch-character">Сменить на Бубу</button>
+      <button role="menuitem" type="button" class="has-submenu" id="interact-trigger" aria-haspopup="menu" aria-expanded="false">
+        <span>Действия</span>
+        <span class="submenu-arrow" aria-hidden="true">▸</span>
+      </button>
+      <button role="menuitem" type="button" data-action="hide">Скрыть питомца</button>
+      <button role="menuitem" type="button" data-action="pause" id="pause">Пауза ввода</button>
+      <button role="menuitem" type="button" data-action="enablePassThrough">Клики насквозь</button>
+      <hr>
+      <button role="menuitem" type="button" data-action="quit">Выход</button>
+    </div>
+
+    <div role="menu" aria-label="Категории действий" class="menu-panel menu-level-2" id="submenu-interact" hidden>
+      <button role="menuitem" type="button" class="has-submenu" data-category="eat" aria-haspopup="menu" aria-expanded="false">
+        <span>Еда</span>
+        <span class="submenu-arrow" aria-hidden="true">▸</span>
+      </button>
+      <button role="menuitem" type="button" class="has-submenu" data-category="drink" aria-haspopup="menu" aria-expanded="false">
+        <span>Напитки</span>
+        <span class="submenu-arrow" aria-hidden="true">▸</span>
+      </button>
+      <button role="menuitem" type="button" class="has-submenu" data-category="do" aria-haspopup="menu" aria-expanded="false">
+        <span>Занятия</span>
+        <span class="submenu-arrow" aria-hidden="true">▸</span>
+      </button>
+    </div>
+
+    <div role="menu" aria-label="Еда" class="menu-panel menu-level-3" id="submenu-eat" data-category-panel="eat" hidden>
+      <button role="menuitem" type="button" data-interact="noodle">Лапша</button>
+      <button role="menuitem" type="button" data-interact="drumstick">Куриная ножка</button>
+    </div>
+
+    <div role="menu" aria-label="Напитки" class="menu-panel menu-level-3" id="submenu-drink" data-category-panel="drink" hidden>
+      <button role="menuitem" type="button" data-interact="tea">Горячий чай</button>
+      <button role="menuitem" type="button" data-interact="boba">Бабл-ти</button>
+    </div>
+
+    <div role="menu" aria-label="Занятия" class="menu-panel menu-level-3" id="submenu-do" data-category-panel="do" hidden>
+      <button role="menuitem" type="button" data-interact="cheekRub">Потереть щёки</button>
+      <button role="menuitem" type="button" data-interact="stretch">Потянуться</button>
+      <button role="menuitem" type="button" data-interact="whistle">Посвистеть</button>
+      <button role="menuitem" type="button" data-interact="makeup" id="exclusive-interact">Макияж</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+body.detail-body {
+  height: auto;
+  min-height: 100%;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 100% 0%, #e7f1ff 0%, rgba(231, 241, 255, 0) 46%),
+    var(--bg);
+}
+
+.detail-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 22px 36px;
+}
+
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.detail-head .eyebrow {
+  margin-bottom: 4px;
+  color: var(--accent-strong);
+}
+
+.detail-head h1 {
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+  color: #16223a;
+}
+
+.detail-head .muted {
+  margin-top: 3px;
+  font-size: 13px;
+}
+
+#detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-shell .weather-details-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.detail-empty {
+  align-items: center;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.detail-empty h2 {
+  font-size: 18px;
+  color: #1a2740;
+}
+
+.detail-empty .hint {
+  max-width: 460px;
+}
+
+.detail-shell .card-head .muted {
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .detail-shell {
+    padding: 18px 16px 28px;
+  }
+
+  .detail-shell .weather-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

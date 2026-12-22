@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mengji × YIERBUBU — Погода</title>
+  </head>
+  <body class="detail-body">
+    <main class="detail-shell">
+      <header class="detail-head">
+        <div>
+          <p class="eyebrow">Подробный прогноз</p>
+          <h1 id="detail-city">Погода</h1>
+          <p id="detail-sub" class="muted">Прогноз от Open-Meteo</p>
+        </div>
+        <button type="button" id="detail-refresh-btn" class="btn btn-soft">🔄 Обновить</button>
+      </header>
+      <p id="detail-status" class="form-status" role="status"></p>
+      <div id="detail-content"></div>
+    </main>
+    <script type="module" src="/src/weatherDetail.ts"></script>
+  </body>
+</html>

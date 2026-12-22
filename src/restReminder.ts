@@ -1,0 +1,163 @@
+import { scene } from './bearScene';
+import { smoothStep } from './drawUtils';
+
+export const restReminderButtonDelayMs = 3_000;
+export const restReminderResponseMs = 60_000;
+export const restReminderSceneOffset = 27;
+export const restReminderTitleFrameMs = 60;
+
+const ink = '#4a251f';
+const titleFadeMs = 240;
+
+// Надпись «ПОРА ОТДОХНУТЬ» в стиле подписи из «отлынивания»: белая обводка и покачивание.
+const restTitleText = 'ПОРА ОТДОХНУТЬ';
+const restTitleWidth = 328;
+const restTitleBaseline = 27;
+const buttonBounds = { x: 459, y: 106, width: 139, height: 71 };
+const cloudOutline = new Path2D(
+  'M 465 146 C 459 140 462 130 471 127 C 472 117 483 112 494 116 ' +
+  'C 501 108 514 108 523 114 C 532 107 546 108 554 115 C 565 111 578 116 582 124 ' +
+  'C 592 125 597 134 593 142 C 599 151 592 161 583 162 C 577 172 564 174 554 168 ' +
+  'C 544 176 532 176 522 169 C 512 175 500 173 491 166 C 477 169 465 162 466 154 ' +
+  'C 462 152 463 148 465 146 Z',
+);
+const satelliteBubbles = [
+  {
+    delay: 0,
+    outline: new Path2D('M 466 196 C 471 192 478 194 479 200 C 480 206 474 211 468 209 C 462 207 461 200 466 196 Z'),
+  },
+  {
+    delay: 70,
+    outline: new Path2D('M 487 178 C 493 172 502 174 505 181 C 508 188 501 195 494 195 C 484 196 479 185 487 178 Z'),
+  },
+];
+const fadeMs = 155;
+const cloudRowDelays = [265, 195, 125] as const;
+const cloudRevealMs = cloudRowDelays[0] + fadeMs;
+
+function cloudPaint(ctx: CanvasRenderingContext2D, color: string, elapsed: number): string | CanvasGradient {
+  if (elapsed >= cloudRevealMs) return color;
+  const gradient = ctx.createLinearGradient(0, buttonBounds.y, 0, buttonBounds.y + buttonBounds.height);
+  for (const [index, delay] of cloudRowDelays.entries()) {
+    const alpha = Math.round(smoothStep((elapsed - delay) / fadeMs) * 255);
+    gradient.addColorStop(index / (cloudRowDelays.length - 1), color + alpha.toString(16).padStart(2, '0'));
+  }
+  return gradient;
+}
+
+function paintBubble(
+  ctx: CanvasRenderingContext2D,
+  outline: Path2D,
+  fill: string | CanvasGradient,
+  edge: string | CanvasGradient,
+  shadow: string | CanvasGradient,
+): void {
+  ctx.save();
+  ctx.translate(0, 3);
+  ctx.globalAlpha *= 0.3;
+  ctx.fillStyle = shadow;
+  ctx.fill(outline);
+  ctx.restore();
+  ctx.fillStyle = fill;
+  ctx.fill(outline);
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = 2.5;
+  ctx.stroke(outline);
+}
+
+export function positionRestReminderButton(button: HTMLButtonElement): void {
+  const { x, y, width, height } = buttonBounds;
+  button.style.left = `${x / scene.width * 100}%`;
+  button.style.top = `${y / scene.height * 100}%`;
+  button.style.width = `${width / scene.width * 100}%`;
+  button.style.height = `${height / scene.height * 100}%`;
+}
+
+export function drawRestReminderTitle(
+  ctx: CanvasRenderingContext2D,
+  elapsedMs: number,
+  reduceMotion: boolean,
+  exitElapsedMs?: number,
+): void {
+  const enterElapsed = elapsedMs - (exitElapsedMs ?? 0);
+  const fadeIn = reduceMotion ? 1 : smoothStep(enterElapsed / titleFadeMs);
+  const fadeOut = exitElapsedMs === undefined ? 1 : reduceMotion ? 0 : 1 - smoothStep(exitElapsedMs / titleFadeMs);
+  const opacity = fadeIn * fadeOut;
+  if (opacity <= 0) return;
+  const alternate = !reduceMotion && Math.floor(elapsedMs / restReminderTitleFrameMs) % 2 === 1;
+  ctx.save();
+  ctx.globalAlpha *= opacity;
+  ctx.translate(97, 0);
+  ctx.scale(1.52, 1.52);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.font = '900 33px "Nunito", "Segoe UI", system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  const letterSpacing = 0.5;
+  const widths = [...restTitleText].map((letter) => ctx.measureText(letter).width);
+  const totalWidth = widths.reduce((sum, width) => sum + width, 0) + letterSpacing * (widths.length - 1);
+  for (const pass of ['outline', 'fill'] as const) {
+    let x = (restTitleWidth - totalWidth) / 2;
+    for (const [index, letter] of [...restTitleText].entries()) {
+      const width = widths[index];
+      const shift = alternate ? (index % 2 === 0 ? 0.7 : -0.7) : 0;
+      ctx.save();
+      ctx.translate(x + width / 2, restTitleBaseline + shift);
+      ctx.rotate(alternate ? -0.035 * Math.sign(shift) : 0);
+      if (pass === 'outline') {
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 10.6;
+        ctx.strokeText(letter, 0, 0);
+      } else {
+        ctx.strokeStyle = ink;
+        ctx.fillStyle = ink;
+        ctx.lineWidth = 4.2;
+        ctx.strokeText(letter, 0, 0);
+        ctx.fillText(letter, 0, 0);
+      }
+      ctx.restore();
+      x += width + letterSpacing;
+    }
+  }
+  ctx.restore();
+}
+
+export function drawRestReminderButton(
+  ctx: CanvasRenderingContext2D,
+  button: HTMLButtonElement,
+  reduceMotion: boolean,
+  bubbleElapsedMs: number,
+): void {
+  const bubbleElapsed = reduceMotion ? cloudRevealMs : bubbleElapsedMs;
+  const focused = button.matches(':focus-visible');
+  const pressed = button.matches(':active');
+  const hovered = button.matches(':hover');
+  const fill = pressed ? '#f7e4bd' : hovered || focused ? '#fff3d7' : '#fffdf6';
+  const shadow = '#9a602c';
+  ctx.save();
+  ctx.lineJoin = 'round';
+  for (const { delay, outline } of satelliteBubbles) {
+    ctx.save();
+    ctx.globalAlpha *= smoothStep((bubbleElapsed - delay) / fadeMs);
+    paintBubble(ctx, outline, '#fffdf6', ink, shadow);
+    ctx.restore();
+  }
+  if (pressed) ctx.translate(0, 1.5);
+  if (focused) {
+    ctx.strokeStyle = cloudPaint(ctx, '#ffffff', bubbleElapsed);
+    ctx.lineWidth = 8;
+    ctx.stroke(cloudOutline);
+    ctx.strokeStyle = cloudPaint(ctx, '#95603d', bubbleElapsed);
+    ctx.lineWidth = 5;
+    ctx.stroke(cloudOutline);
+  }
+  const edge = cloudPaint(ctx, ink, bubbleElapsed);
+  paintBubble(ctx, cloudOutline, cloudPaint(ctx, fill, bubbleElapsed), edge, cloudPaint(ctx, shadow, bubbleElapsed));
+  ctx.fillStyle = edge;
+  ctx.font = '700 20px system-ui, "Segoe UI", "Nunito", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(button.textContent?.trim() ?? '', 528, 143, 116);
+  ctx.restore();
+}

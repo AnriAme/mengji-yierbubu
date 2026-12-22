@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengji × YIERBUBU — Новая версия</title>
+  </head>
+  <body>
+    <main>
+      <header class="update-header">
+        <h1>Доступна новая версия</h1>
+        <p id="update-version" class="version-line"></p>
+      </header>
+
+      <section class="notes-box" aria-label="Список изменений">
+        <div id="update-notes" class="notes-content"></div>
+      </section>
+
+      <section id="progress-box" class="progress-box" hidden>
+        <div class="progress-meta">
+          <span id="progress-label">Загрузка обновления…</span>
+          <span id="progress-detail"></span>
+        </div>
+        <progress id="progress-bar" max="100" value="0"></progress>
+      </section>
+
+      <p id="update-error" class="error-text" role="alert" hidden></p>
+
+      <footer class="actions">
+        <button type="button" id="btn-ignore-version" class="btn-secondary" hidden>Пропустить эту версию</button>
+        <div class="actions-right">
+          <button type="button" id="btn-update" class="btn-primary">Понятно</button>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/src/update.ts"></script>
+  </body>
+</html>

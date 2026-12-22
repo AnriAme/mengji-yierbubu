@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mengji × YIERBUBU</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">🐰</div>
+          <div class="brand-text">
+            <strong>Mengji</strong>
+            <span>× YIERBUBU</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Разделы приложения">
+          <button class="nav-item is-active" type="button" data-view="overview">
+            <span class="nav-ico" aria-hidden="true">🏠</span><span>Обзор</span>
+          </button>
+          <button class="nav-item" type="button" data-view="weather">
+            <span class="nav-ico" aria-hidden="true">🌤️</span><span>Погода</span>
+          </button>
+          <button class="nav-item" type="button" data-view="work">
+            <span class="nav-ico" aria-hidden="true">📝</span><span>Работа и задачи</span>
+          </button>
+          <button class="nav-item" type="button" data-view="shop">
+            <span class="nav-ico" aria-hidden="true">🛍️</span><span>Магазин</span>
+          </button>
+          <button class="nav-item" type="button" data-view="pets">
+            <span class="nav-ico" aria-hidden="true">🐾</span><span>Достижения и питомцы</span>
+          </button>
+          <button class="nav-item" type="button" data-view="settings">
+            <span class="nav-ico" aria-hidden="true">⚙️</span><span>Настройки</span>
+          </button>
+          <button class="nav-item" type="button" data-view="about">
+            <span class="nav-ico" aria-hidden="true">ℹ️</span><span>О программе</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="sidebar-pet">
+            <img id="sidebar-pet-img" src="pets/pet_yier.jpg" alt="" />
+            <div>
+              <span class="muted">Ваш питомец</span>
+              <strong id="sidebar-pet-name">Иэр</strong>
+              <span class="sidebar-pet-level" id="sidebar-pet-level">Уровень 1</span>
+            </div>
+          </div>
+          <span class="sidebar-version" id="sidebar-version">Версия 1.0.0</span>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar-title">
+            <h1 id="page-title">Обзор</h1>
+            <p id="page-subtitle">Всё самое важное о питомце и вашем дне</p>
+          </div>
+          <div class="topbar-pills">
+            <span class="pill pill-coins" title="Монеты">🪙 <strong id="top-coins">0</strong></span>
+            <span class="pill pill-pet" id="top-pet">🐰 Иэр · Ур. 1</span>
+          </div>
+        </header>
+
+        <main class="views">
+          <!-- ============================= ОБЗОР ============================= -->
+          <section class="view is-active" data-view-panel="overview" aria-labelledby="page-title">
+            <div class="hero-card">
+              <div class="hero-copy">
+                <span class="hero-eyebrow">Настольный питомец и рабочее пространство</span>
+                <h2 id="overview-greeting">Добро пожаловать!</h2>
+                <p id="overview-sub">Заботьтесь о питомце, работайте над задачами, следите за погодой и собирайте награды.</p>
+                <div class="hero-actions">
+                  <button class="btn btn-light" type="button" data-goto="work">📝 К задачам</button>
+                  <button class="btn btn-ghost-light" type="button" data-goto="weather">🌤️ Погода</button>
+                  <button class="btn btn-ghost-light" type="button" data-goto="pets">🐾 Питомцы</button>
+                </div>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <img id="overview-pet-gif" src="pets/pet_yier_happy.gif" alt="" />
+                <span class="hero-pet-badge" id="overview-pet-badge">Иэр · Ур. 1</span>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <article class="stat-card">
+                <span class="stat-ico" aria-hidden="true">🪙</span>
+                <div><span class="stat-label">Монеты</span><strong id="stat-coins">0</strong></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-ico" aria-hidden="true">✅</span>
+                <div><span class="stat-label">Задач выполнено</span><strong id="stat-tasks">0</strong></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-ico" aria-hidden="true">⏱️</span>
+                <div><span class="stat-label">Время работы</span><strong id="stat-work">0 мин</strong></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-ico" aria-hidden="true">⭐</span>
+                <div><span class="stat-label">Уровень питомца</span><strong id="stat-level">1</strong></div>
+              </article>
+            </div>
+
+            <div class="grid-2">
+              <article class="card">
+                <div class="card-head">
+                  <h3>Состояние питомца</h3>
+                  <span class="muted" id="overview-pet-name">Иэр</span>
+                </div>
+                <div id="overview-vitals"></div>
+              </article>
+              <article class="card">
+                <div class="card-head">
+                  <h3>Погода</h3>
+                  <button class="btn btn-small btn-soft" type="button" data-goto="weather">Подробнее</button>
+                </div>
+                <div id="overview-weather"></div>
+              </article>
+            </div>
+
+            <div class="grid-2">
+              <article class="card">
+                <div class="card-head">
+                  <h3>Текущая задача</h3>
+                  <button class="btn btn-small btn-soft" type="button" data-goto="work">Все задачи</button>
+                </div>
+                <div id="overview-task"></div>
+              </article>
+              <article class="card">
+                <div class="card-head">
+                  <h3>Последние достижения</h3>
+                  <button class="btn btn-small btn-soft" type="button" data-goto="pets">Все достижения</button>
+                </div>
+                <div id="overview-achievements"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============================= ПОГОДА ============================= -->
+          <section class="view" data-view-panel="weather">
+            <div class="section-head">
+              <div class="btn-row">
+                <button class="btn btn-soft" type="button" id="weather-refresh-btn">🔄 Обновить</button>
+                <button class="btn btn-primary" type="button" id="weather-detail-btn">Открыть подробный прогноз</button>
+              </div>
+            </div>
+
+            <article class="card weather-search-card">
+              <form id="weather-search-form" class="weather-search" autocomplete="off">
+                <input
+                  id="weather-city-input"
+                  type="search"
+                  placeholder="Введите город, например: Москва"
+                  aria-label="Поиск города"
+                  spellcheck="false"
+                />
+                <button class="btn btn-primary" type="submit" id="weather-search-btn">Найти</button>
+              </form>
+              <div id="weather-results" class="city-results" role="listbox" aria-label="Найденные города" hidden></div>
+              <p id="weather-status" class="form-status" role="status"></p>
+              <p class="hint">Данные предоставляет открытый сервис Open-Meteo — без регистрации и API-ключей. Прогноз сохраняется в приложении и доступен в отдельном окне.</p>
+            </article>
+
+            <div id="weather-content"></div>
+          </section>
+
+          <!-- ============================= РАБОТА ============================= -->
+          <section class="view" data-view-panel="work">
+            <div class="grid-2">
+              <article class="card">
+                <div class="card-head"><h3>Новая задача</h3></div>
+                <form id="new-task-form" class="stack">
+                  <label class="field">
+                    <span>Название задачи</span>
+                    <input id="task-title" type="text" maxlength="60" placeholder="Например: доделать отчёт" required />
+                  </label>
+                  <label class="field">
+                    <span>Длительность</span>
+                    <select id="task-duration">
+                      <option value="60">60 минут — 30 🪙 и 20 опыта</option>
+                      <option value="180">180 минут — 100 🪙 и 70 опыта</option>
+                    </select>
+                  </label>
+                  <button class="btn btn-primary" type="submit">▶️ Начать задачу</button>
+                  <p class="hint">Одновременно можно вести только одну задачу. Награда начисляется после завершения таймера, отмена награду не даёт.</p>
+                </form>
+              </article>
+
+              <article class="card">
+                <div class="card-head"><h3>Статистика работы</h3></div>
+                <div id="work-stats" class="mini-stats"></div>
+              </article>
+            </div>
+
+            <div id="active-task-container"></div>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>История задач</h3>
+                <span class="muted" id="task-history-count"></span>
+              </div>
+              <div id="task-history"></div>
+            </article>
+          </section>
+
+          <!-- ============================= МАГАЗИН ============================= -->
+          <section class="view" data-view-panel="shop">
+            <div class="section-head">
+              <span class="pill pill-coins pill-large">🪙 <strong id="shop-coins">0</strong></span>
+            </div>
+            <div id="shop-content"></div>
+          </section>
+
+          <!-- ============================= ПИТОМЦЫ ============================= -->
+          <section class="view" data-view-panel="pets">
+            <div id="pets-cards" class="grid-2"></div>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Достижения</h3>
+                <span class="muted" id="achievements-count"></span>
+              </div>
+              <div id="achievements-grid" class="achievements-grid"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Свои питомцы</h3>
+                <span class="muted" id="custom-count"></span>
+              </div>
+              <p class="hint">Добавьте любимого персонажа в галерею: PNG, JPEG, GIF или WebP размером до 3 МБ. Изображения хранятся локально.</p>
+              <form id="custom-pet-form" class="custom-pet-form">
+                <input id="custom-pet-name" type="text" maxlength="40" placeholder="Имя питомца" aria-label="Имя питомца" />
+                <input id="custom-pet-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" required aria-label="Файл изображения" />
+                <button class="btn btn-primary" type="submit">Добавить в галерею</button>
+              </form>
+              <p id="custom-pet-status" class="form-status" role="status"></p>
+              <div id="custom-pets-grid" class="custom-pets-grid"></div>
+            </article>
+          </section>
+
+          <!-- ============================= НАСТРОЙКИ ============================= -->
+          <section class="view" data-view-panel="settings">
+            <article class="card">
+              <form id="pet-settings-form" class="settings-form">
+                <fieldset id="settings-fields" class="settings-fields" disabled>
+                  <section class="settings-group" aria-labelledby="appearance-title">
+                    <h3 id="appearance-title">Внешний вид</h3>
+                    <div class="settings-row settings-row-column">
+                      <span class="settings-label">Персонаж</span>
+                      <div class="segmented">
+                        <label><input type="radio" name="character" value="一二" /><span>Иэр</span></label>
+                        <label><input type="radio" name="character" value="布布" /><span>Бубу</span></label>
+                      </div>
+                    </div>
+                    <div class="settings-row settings-row-column">
+                      <div class="range-heading">
+                        <label class="settings-label" for="pet-scale">Размер</label>
+                        <output id="scale-value" for="pet-scale" aria-live="off">100%</output>
+                      </div>
+                      <input type="range" id="pet-scale" name="scale" min="25" max="150" step="1" value="100" aria-valuetext="100%" />
+                      <div class="range-limits" aria-hidden="true"><span>25%</span><span>150%</span></div>
+                    </div>
+                    <div class="settings-row settings-row-column">
+                      <div class="range-heading">
+                        <label class="settings-label" for="pet-opacity">Прозрачность</label>
+                        <output id="opacity-value" for="pet-opacity" aria-live="off">100%</output>
+                      </div>
+                      <input type="range" id="pet-opacity" name="opacity" min="10" max="100" step="1" value="100" aria-valuetext="100%" />
+                      <div class="range-limits" aria-hidden="true"><span>10%</span><span>100%</span></div>
+                    </div>
+                  </section>
+
+                  <section class="settings-group" aria-labelledby="window-title">
+                    <h3 id="window-title">Окно и запуск</h3>
+                    <label class="settings-row">
+                      <span class="settings-label">Поверх всех окон</span>
+                      <input type="checkbox" name="alwaysOnTop" class="switch" />
+                    </label>
+                    <div id="macos-over-fullscreen" hidden>
+                      <label class="settings-row">
+                        <span class="settings-label">Показывать поверх полноэкранных приложений (скрыть значок в Dock)</span>
+                        <input type="checkbox" name="overFullscreen" class="switch" />
+                      </label>
+                    </div>
+                    <label class="settings-row">
+                      <span class="settings-label">Автозапуск при входе в систему</span>
+                      <input type="checkbox" id="autostart" class="switch" />
+                    </label>
+                    <div id="autostart-game-mode-row" class="sub-option" hidden>
+                      <label class="settings-row">
+                        <span class="settings-label">Запускать в игровом режиме</span>
+                        <input type="checkbox" id="autostart-game-mode" class="switch" />
+                      </label>
+                    </div>
+                    <p id="autostart-status" class="form-status" role="status"></p>
+                  </section>
+
+                  <section id="game-mode" class="settings-group" aria-labelledby="game-mode-label" hidden>
+                    <div class="settings-row">
+                      <h3 id="game-mode-label">Игровой режим</h3>
+                      <div class="settings-row-actions">
+                        <button type="button" id="game-mode-action" class="btn btn-small btn-soft" aria-labelledby="game-mode-label game-mode-action">Включить</button>
+                        <span id="game-mode-active" class="badge badge-green" hidden>Включён</span>
+                      </div>
+                    </div>
+                    <p class="hint">Игровой режим запускает питомца с правами администратора, чтобы он оставался поверх игр и приложений.</p>
+                    <p id="game-mode-status" class="form-status" role="status"></p>
+                  </section>
+
+                  <section class="settings-group" aria-labelledby="interaction-title">
+                    <h3 id="interaction-title">Взаимодействие</h3>
+                    <label class="settings-row">
+                      <span class="settings-label">Проекция клавиш</span>
+                      <input type="checkbox" name="keyProjection" class="switch" />
+                    </label>
+                    <label class="settings-row">
+                      <span class="settings-label">Направление клавиатуры и мыши</span>
+                      <select id="device-direction">
+                        <option value="false">Прямое</option>
+                        <option value="true">Обратное</option>
+                      </select>
+                    </label>
+                    <label class="settings-row">
+                      <span class="settings-label">Раскладка клавиатуры</span>
+                      <select id="keyboard-layout">
+                        <option value="87">87 клавиш</option>
+                        <option value="98">98 клавиш</option>
+                        <option value="104">104 клавиши</option>
+                        <option value="108">108 клавиш</option>
+                      </select>
+                    </label>
+                    <div id="macos-input" hidden>
+                      <div class="settings-row">
+                        <span class="settings-label">Глобальная синхронизация клавиатуры и мыши</span>
+                        <button type="button" id="macos-input-action" class="btn btn-small btn-soft" aria-describedby="macos-input-status"></button>
+                      </div>
+                      <p id="macos-input-status" class="hint" role="status"></p>
+                    </div>
+                    <p id="linux-input-status" class="hint" role="status" hidden></p>
+                  </section>
+
+                  <section class="settings-group" aria-labelledby="rest-reminder-title">
+                    <h3 id="rest-reminder-title">Напоминание об отдыхе</h3>
+                    <label class="settings-row">
+                      <span class="settings-label">Включить напоминание об отдыхе</span>
+                      <input type="checkbox" id="rest-reminder-enabled" class="switch" />
+                    </label>
+                    <fieldset id="rest-reminder-options" class="settings-subfields" disabled>
+                      <label class="settings-row">
+                        <span class="settings-label">Интервал напоминания</span>
+                        <span class="minutes-input">
+                          <input type="number" id="rest-reminder-minutes" min="1" max="65535" step="1" value="30" required aria-label="Интервал напоминания (минут)" />
+                          <span>мин</span>
+                        </span>
+                      </label>
+                      <label class="settings-row">
+                        <span class="settings-label">Условие срабатывания</span>
+                        <select id="rest-reminder-condition" aria-describedby="rest-reminder-rule">
+                          <option value="noFishing">Перезапуск при отлынивании</option>
+                          <option value="interval">По интервалу</option>
+                        </select>
+                      </label>
+                    </fieldset>
+                    <p id="rest-reminder-rule" class="hint">Таймер сбрасывается, когда питомец отлынивает в кресле или тайком играет в телефоне.</p>
+                  </section>
+
+                  <section class="settings-group" id="update-section" aria-labelledby="update-title">
+                    <h3 id="update-title">Версия и обновления</h3>
+                    <div class="settings-row">
+                      <span id="app-version" class="settings-label">Текущая версия</span>
+                      <div class="settings-row-actions">
+                        <button type="button" id="update-check-action" class="btn btn-small btn-soft">Проверить обновления</button>
+                        <span id="update-check-latest" class="badge badge-green" hidden>Установлена последняя версия</span>
+                      </div>
+                    </div>
+                    <p id="update-message" class="form-status" role="status" hidden></p>
+                    <label class="settings-row">
+                      <span class="settings-label">Проверка обновлений</span>
+                      <select id="update-mode">
+                        <option value="manual">Вручную</option>
+                        <option value="auto">При запуске</option>
+                      </select>
+                    </label>
+                    <p class="hint">Mengji × YIERBUBU распространяется отдельным установщиком. Автоматическая загрузка обновлений отключена, а кнопка проверки показывает информационное сообщение.</p>
+                  </section>
+                </fieldset>
+                <p role="status" id="pet-settings-status" class="form-status" hidden></p>
+              </form>
+            </article>
+
+            <dialog id="game-mode-dialog" class="modal-dialog" aria-labelledby="game-mode-title" aria-describedby="game-mode-description">
+              <form method="dialog">
+                <h2 id="game-mode-title">Перезапустить Mengji × YIERBUBU в игровом режиме?</h2>
+                <p id="game-mode-description">После перезапуска приложение будет запущено с правами администратора. Питомец сможет оставаться поверх игр и других окон.</p>
+                <div class="dialog-actions">
+                  <button value="cancel" class="btn btn-soft" autofocus>Отмена</button>
+                  <button value="restart" class="btn btn-primary">Перезапустить</button>
+                </div>
+              </form>
+            </dialog>
+          </section>
+
+          <!-- ============================= О ПРОГРАММЕ ============================= -->
+          <section class="view" data-view-panel="about">
+            <article class="card about-card">
+              <div class="about-head">
+                <div class="about-logos" aria-hidden="true">
+                  <img src="pets/pet_yier.jpg" alt="" />
+                  <img src="pets/pet_bubu.jpg" alt="" />
+                </div>
+                <div>
+                  <h3>Mengji × YIERBUBU</h3>
+                  <p class="muted">Версия <span id="about-version">1.0.0</span></p>
+                </div>
+              </div>
+              <p>Единое приложение, которое сочетает уютную оболочку в духе 萌叽 (Mengji) и открытый настольный проект YIERBUBU. Питомец живёт прямо на рабочем столе, реагирует на клавиатуру и мышь, а панель помогает заботиться о нём, работать над задачами и следить за погодой.</p>
+              <ul class="about-list">
+                <li><strong>Питомец:</strong> Иэр и Бубу на рабочем столе — переключение персонажа, размер, прозрачность и взаимодействие.</li>
+                <li><strong>Работа и задачи:</strong> таймеры на 1 и 3 часа, монеты и опыт, история выполненных задач.</li>
+                <li><strong>Магазин и забота:</strong> еда, напитки, бинт, лекарство и аптечка с эффектами для настроения, сытости и здоровья.</li>
+                <li><strong>Достижения и питомцы:</strong> коллекция достижений, развитие питомцев и галерея собственных изображений.</li>
+                <li><strong>Погода:</strong> поиск города, текущий прогноз, почасовой ряд и прогноз на 5 дней через Open-Meteo.</li>
+              </ul>
+              <div class="credits">
+                <p><strong>Благодарности:</strong> YIERBUBU — открытый проект RedIce007; 萌叽 (Mengji) — источник вдохновения для оболочки и набора функций; погодные данные — Open-Meteo.</p>
+                <p class="hint">Это неофициальная сборка. Обновления не загружаются автоматически: новые версии устанавливаются вручную отдельным установщиком.</p>
+              </div>
+              <div class="danger-zone">
+                <div>
+                  <h4>Сброс прогресса</h4>
+                  <p class="hint">Вернут стартовые монеты, уровень и состояние питомцев, очистят историю задач, инвентарь и достижения. Погода и галерея собственных питомцев сохранятся.</p>
+                </div>
+                <button id="reset-progress-btn" type="button" class="btn btn-danger">Сбросить прогресс</button>
+              </div>
+            </article>
+
+            <dialog id="reset-dialog" class="modal-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+              <form method="dialog">
+                <h2 id="reset-title">Сбросить весь прогресс?</h2>
+                <p id="reset-description">Монеты, уровни, задачи, инвентарь и достижения будут сброшены без возможности восстановления. Погода и галерея питомцев останутся на месте.</p>
+                <div class="dialog-actions">
+                  <button value="cancel" class="btn btn-soft" autofocus>Отмена</button>
+                  <button value="confirm" class="btn btn-danger" id="confirm-reset-btn">Сбросить</button>
+                </div>
+              </form>
+            </dialog>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+    <script type="module" src="/src/dashboard.ts"></script>
+  </body>
+</html>

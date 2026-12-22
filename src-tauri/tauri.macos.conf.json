@@ -1,0 +1,19 @@
+{
+  "identifier": "local.mengji.yierbubu.desktop",
+  "app": {
+    "trayIcon": {
+      "id": "pet-tray",
+      "iconPath": "icons/yier-tray.png",
+      "tooltip": "Mengji × YIERBUBU",
+      "showMenuOnLeftClick": true
+    }
+  },
+  "bundle": {
+    "targets": ["app", "dmg"],
+    "icon": ["icons/icon.icns", "icons/icon.png"],
+    "macOS": {
+      "signingIdentity": "-",
+      "hardenedRuntime": false
+    }
+  }
+}

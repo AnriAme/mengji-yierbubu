@@ -1,0 +1,19 @@
+{
+  "app": {
+    "trayIcon": {
+      "id": "pet-tray",
+      "iconPath": "icons/yier-tray.png",
+      "tooltip": "Mengji × YIERBUBU",
+      "showMenuOnLeftClick": false
+    }
+  },
+  "bundle": {
+    "targets": ["deb"],
+    "category": "Utility",
+    "linux": {
+      "deb": {
+        "depends": ["libx11-6", "libxi6", "libayatana-appindicator3-1"]
+      }
+    }
+  }
+}
