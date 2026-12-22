@@ -1137,6 +1137,7 @@ fn setup_tray(app: &App, tray: &TrayIcon) -> tauri::Result<()> {
     };
     let menu = MenuBuilder::new(app)
         .text("settings", "Панель Mengji × YIERBUBU")
+        .text("voice-widgets", "Виджеты голоса")
         .separator()
         .items(&[&items.visibility, &items.pause, &items.click_through])
         .text("reset-position", "Сбросить позицию")
@@ -1230,6 +1231,12 @@ fn menu_action_for_id(
 fn handle_menu_event(app: &AppHandle, event: tauri::menu::MenuEvent) {
     let desktop = app.state::<Desktop>();
     let id = event.id().as_ref();
+    if id == "voice-widgets" {
+        if let Err(error) = crate::voice::show_voice_widgets(app) {
+            eprintln!("failed to open voice widgets: {error}");
+        }
+        return;
+    }
     let character = if id == "interact-exclusive" {
         desktop.file.lock().unwrap().saved.preferences.character
     } else {

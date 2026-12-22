@@ -4,6 +4,9 @@
 /src-tauri/target/
 /src-tauri/gen/
 
+# Local speech resources (libvosk + Russian model) are fetched by scripts/fetch-vosk.ps1
+/src-tauri/resources/vosk/
+
 # OS / editor junk
 Thumbs.db
 Desktop.ini

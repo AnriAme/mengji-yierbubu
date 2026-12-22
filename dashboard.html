@@ -32,6 +32,9 @@
           <button class="nav-item" type="button" data-view="pets">
             <span class="nav-ico" aria-hidden="true">🐾</span><span>Достижения и питомцы</span>
           </button>
+          <button class="nav-item" type="button" data-view="voice">
+            <span class="nav-ico" aria-hidden="true">🎙️</span><span>Голос и виджеты</span>
+          </button>
           <button class="nav-item" type="button" data-view="settings">
             <span class="nav-ico" aria-hidden="true">⚙️</span><span>Настройки</span>
           </button>
@@ -242,6 +245,92 @@
             </article>
           </section>
 
+          <!-- ============================= ГОЛОС И ВИДЖЕТЫ ============================= -->
+          <section class="view" data-view-panel="voice">
+            <div class="voice-grid">
+              <article class="card">
+                <div class="card-head">
+                  <h3>Голосовое управление</h3>
+                  <span id="voice-status-badge" class="badge badge-gray">Проверка…</span>
+                </div>
+                <p class="hint">Скажите «Бубу, …» или нажмите <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Пробел</kbd> и произнесите команду. Распознавание речи идёт локально, без интернета.</p>
+                <label class="settings-row">
+                  <span class="settings-label">Слушать микрофон</span>
+                  <input type="checkbox" id="voice-enabled" class="switch" />
+                </label>
+                <label class="settings-row">
+                  <span class="settings-label">Озвучивать ответы</span>
+                  <input type="checkbox" id="voice-tts" class="switch" />
+                </label>
+                <label class="settings-row">
+                  <span class="settings-label">Показывать виджеты при запуске</span>
+                  <input type="checkbox" id="voice-widgets-start" class="switch" />
+                </label>
+                <label class="settings-row settings-row-column">
+                  <span class="settings-label">Слова активации (через запятую)</span>
+                  <input id="voice-wake-words" type="text" placeholder="бубу, дуду, дуд, иэр" />
+                </label>
+                <label class="settings-row">
+                  <span class="settings-label">Микрофон</span>
+                  <select id="voice-device">
+                    <option value="">По умолчанию</option>
+                  </select>
+                </label>
+                <div class="btn-row">
+                  <button id="voice-open-widgets" class="btn btn-primary" type="button">Открыть виджеты</button>
+                  <button id="voice-save" class="btn btn-soft" type="button">Сохранить настройки</button>
+                </div>
+                <p id="voice-status" class="form-status" role="status"></p>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <h3>Проверить команду</h3>
+                </div>
+                <form id="voice-test-form" class="voice-test-form">
+                  <input id="voice-test-input" type="text" placeholder="Например: поставь таймер на 10 минут" aria-label="Текст команды" />
+                  <button class="btn btn-primary" type="submit">Выполнить</button>
+                </form>
+                <div class="voice-live">
+                  <p><span class="muted">Слышу:</span> <strong id="voice-heard">—</strong></p>
+                  <p><span class="muted">Ответ:</span> <strong id="voice-reply">—</strong></p>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <h3>Сейчас</h3>
+                  <span class="muted" id="voice-timers-count"></span>
+                </div>
+                <div id="voice-timers" class="voice-timers"></div>
+                <div id="voice-power" class="voice-power" hidden></div>
+                <div id="voice-weather-mini" class="voice-weather-mini"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <h3>Что умеет</h3>
+                </div>
+                <ul class="voice-help">
+                  <li><strong>Время:</strong> «сколько времени», «какое сегодня число», «какой день недели».</li>
+                  <li><strong>Погода:</strong> «какая погода», «погода в Москве».</li>
+                  <li><strong>Таймеры:</strong> «поставь таймер на 15 минут», «отмени таймер», «сколько осталось».</li>
+                  <li><strong>Компьютер:</strong> «выключи компьютер через 30 минут», «перезагрузи через 10 минут», «отмени выключение» — только после подтверждения.</li>
+                  <li><strong>Открыть:</strong> «открой браузер», «включи ютуб», «открой блокнот», «открой калькулятор», «открой проводник».</li>
+                  <li><strong>Система:</strong> «громче», «тише», «выключи звук», «пауза», «следующий трек», «заблокируй экран».</li>
+                </ul>
+              </article>
+
+              <article class="card voice-history-card">
+                <div class="card-head">
+                  <h3>История команд</h3>
+                  <button id="voice-clear-history" class="btn btn-small btn-soft" type="button">Очистить</button>
+                </div>
+                <div id="voice-history" class="voice-history"></div>
+              </article>
+            </div>
+          </section>
+
           <!-- ============================= НАСТРОЙКИ ============================= -->
           <section class="view" data-view-panel="settings">
             <article class="card">
@@ -423,6 +512,7 @@
                 <li><strong>Работа и задачи:</strong> таймеры на 1 и 3 часа, монеты и опыт, история выполненных задач.</li>
                 <li><strong>Магазин и забота:</strong> еда, напитки, бинт, лекарство и аптечка с эффектами для настроения, сытости и здоровья.</li>
                 <li><strong>Достижения и питомцы:</strong> коллекция достижений, развитие питомцев и галерея собственных изображений.</li>
+                <li><strong>Голос и виджеты:</strong> локальное распознавание русской речи, голосовые команды, таймеры и плавающие виджеты.</li>
                 <li><strong>Погода:</strong> поиск города, текущий прогноз, почасовой ряд и прогноз на 5 дней через Open-Meteo.</li>
               </ul>
               <div class="credits">

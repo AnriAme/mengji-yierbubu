@@ -4,7 +4,7 @@ export default defineConfig({
   build: {
     outDir: 'dist/frontend',
     rollupOptions: {
-      input: ['index.html', 'dashboard.html', 'weather-detail.html', 'pet-menu.html', 'update.html'],
+      input: ['index.html', 'dashboard.html', 'weather-detail.html', 'pet-menu.html', 'update.html', 'voice-widgets.html'],
     },
   },
   server: {

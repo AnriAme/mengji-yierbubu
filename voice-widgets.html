@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mengji × YIERBUBU — Виджеты</title>
+  </head>
+  <body>
+    <div class="widgets">
+      <header class="widgets-head" data-tauri-drag-region>
+        <span class="widgets-brand" data-tauri-drag-region>🎙️ Голосовые виджеты</span>
+        <div class="widgets-head-actions">
+          <button id="widget-listening" class="icon-btn" type="button" title="Слушать микрофон">⏸</button>
+          <button id="widget-panel" class="icon-btn" type="button" title="Открыть панель">⚙</button>
+          <button id="widget-close" class="icon-btn" type="button" title="Скрыть виджеты">✕</button>
+        </div>
+      </header>
+
+      <section class="widget clock-widget">
+        <span id="clock-time" class="clock-time">--:--:--</span>
+        <span id="clock-date" class="clock-date"></span>
+      </section>
+
+      <section class="widget mic-widget">
+        <span id="mic-dot" class="mic-dot"></span>
+        <div class="mic-text">
+          <strong id="mic-status">Подключение…</strong>
+          <span id="mic-detail" class="muted">Микрофон ещё не готов</span>
+        </div>
+      </section>
+
+      <section class="widget" id="timers-widget" hidden>
+        <h2>Таймеры</h2>
+        <div id="timers-list"></div>
+      </section>
+
+      <section class="widget power-widget" id="power-widget" hidden></section>
+
+      <section class="widget weather-widget" id="weather-widget" hidden></section>
+
+      <section class="widget last-widget" id="last-widget" hidden>
+        <span class="muted">Последняя команда</span>
+        <strong id="last-command"></strong>
+        <span id="last-reply" class="muted"></span>
+      </section>
+    </div>
+    <script type="module" src="/src/voiceWidgets.ts"></script>
+  </body>
+</html>

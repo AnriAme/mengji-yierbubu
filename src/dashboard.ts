@@ -1,6 +1,7 @@
 import './dashboard.css';
 import type { PetPreferences } from './desktopApi';
 import { initSettingsPanel } from './settingsPanel';
+import { initVoiceView } from './voiceView';
 import {
   errorMessage,
   invoke,
@@ -22,7 +23,7 @@ import {
 } from './weatherView';
 import { weatherInfo } from './weatherCodes';
 
-type ViewId = 'overview' | 'weather' | 'work' | 'shop' | 'pets' | 'settings' | 'about';
+type ViewId = 'overview' | 'weather' | 'work' | 'shop' | 'pets' | 'voice' | 'settings' | 'about';
 
 interface ViewMeta {
   title: string;
@@ -35,6 +36,7 @@ const VIEW_META: Record<ViewId, ViewMeta> = {
   work: { title: 'Работа и задачи', subtitle: 'Таймеры, награды и история выполненных задач' },
   shop: { title: 'Магазин', subtitle: 'Лакомства и лекарства за монеты' },
   pets: { title: 'Достижения и питомцы', subtitle: 'Развитие питомцев, награды и галерея' },
+  voice: { title: 'Голос и виджеты', subtitle: 'Голосовые команды, таймеры и виджеты на рабочем столе' },
   settings: { title: 'Настройки', subtitle: 'Внешний вид и поведение настольного питомца' },
   about: { title: 'О программе', subtitle: 'Сведения о сборке и управление прогрессом' },
 };
@@ -992,6 +994,7 @@ async function resetProgress(): Promise<void> {
 
 function boot(): void {
   initSettingsPanel();
+  initVoiceView();
   bindUi();
   switchView('overview');
 

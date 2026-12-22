@@ -15,6 +15,7 @@ mod windows_autostart;
 #[cfg(any(windows, target_os = "macos", target_os = "linux"))]
 mod pet_input;
 mod updater;
+mod voice;
 
 fn main() {
     #[cfg(target_os = "linux")]
@@ -46,9 +47,19 @@ fn main() {
         game_mode::log_startup("Tauri build", "begin");
     }
 
-    let builder = tauri::Builder::default().plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-        desktop::focus_existing(app);
-    }));
+    let builder = tauri::Builder::default()
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            desktop::focus_existing(app);
+        }))
+        .plugin(
+            tauri_plugin_global_shortcut::Builder::new()
+                .with_handler(|app, _shortcut, event| {
+                    if event.state() == tauri_plugin_global_shortcut::ShortcutState::Pressed {
+                        voice::arm_from_hotkey(app);
+                    }
+                })
+                .build(),
+        );
     #[cfg(not(windows))]
     let builder = builder.plugin(tauri_plugin_autostart::init(
         tauri_plugin_autostart::MacosLauncher::LaunchAgent,
@@ -63,6 +74,14 @@ fn main() {
             game_mode::log_startup("desktop setup", "begin");
             let result = desktop::setup(app);
             mengji::init(app.handle());
+            voice::init(app.handle());
+            #[cfg(desktop)]
+            {
+                use tauri_plugin_global_shortcut::GlobalShortcutExt;
+                if let Err(error) = app.global_shortcut().register("Ctrl+Alt+Space") {
+                    eprintln!("Не удалось зарегистрировать горячую клавишу голоса: {error}");
+                }
+            }
             if result.is_ok() {
                 if let Err(error) = desktop::show_settings(app.handle()) {
                     eprintln!("Не удалось открыть панель Mengji × YIERBUBU: {error}");
@@ -104,6 +123,18 @@ fn main() {
             mengji::get_custom_pet_image,
             mengji::remove_custom_pet,
             mengji::reset_progress,
+            voice::get_voice_state,
+            voice::set_voice_settings,
+            voice::set_voice_listening,
+            voice::run_voice_command,
+            voice::cancel_voice_timer,
+            voice::cancel_power_timer,
+            voice::clear_voice_history,
+            voice::get_voice_devices,
+            voice::open_voice_widgets,
+            voice::hide_voice_widgets,
+            voice::open_voice_panel,
+            voice::voice_hotkey,
             #[cfg(target_os = "linux")]
             linux_presentation::present_pet_frame,
             #[cfg(windows)]
@@ -189,6 +220,7 @@ fn main() {
             }
         }
         if matches!(event, tauri::RunEvent::Exit) {
+            voice::shutdown(app);
             #[cfg(windows)]
             desktop::shutdown_windows_topmost(app);
             #[cfg(windows)]

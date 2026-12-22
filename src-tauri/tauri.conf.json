@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Mengji x YIERBUBU",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "identifier": "local.mengji.yierbubu",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -67,6 +67,24 @@
       "center": true,
       "resizable": true
     }, {
+      "label": "voice-widgets",
+      "title": "Mengji × YIERBUBU — Виджеты",
+      "url": "voice-widgets.html",
+      "create": false,
+      "visible": false,
+      "focus": false,
+      "skipTaskbar": true,
+      "width": 300,
+      "height": 480,
+      "minWidth": 240,
+      "minHeight": 260,
+      "resizable": true,
+      "transparent": true,
+      "decorations": false,
+      "shadow": false,
+      "alwaysOnTop": true,
+      "center": true
+    }, {
       "label": "update",
       "title": "Mengji × YIERBUBU — Обновления",
       "url": "update.html",
@@ -82,8 +100,8 @@
     "security": {
       "capabilities": [{
         "identifier": "desktop-pet",
-        "windows": ["main", "pet-menu", "settings", "weather-detail", "update"],
-        "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+        "windows": ["main", "pet-menu", "settings", "weather-detail", "voice-widgets", "update"],
+        "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "core:window:allow-start-dragging"]
       }]
     }
   },
@@ -91,6 +109,7 @@
     "active": true,
     "publisher": "Mengji x YIERBUBU",
     "shortDescription": "Настольный питомец, работа и задачи, магазин, достижения и погода",
-    "icon": ["icons/icon.png", "icons/icon.ico"]
+    "icon": ["icons/icon.png", "icons/icon.ico"],
+    "resources": ["resources/vosk/**/*"]
   }
 }

@@ -1,0 +1,273 @@
+:root {
+  color-scheme: light;
+  --ink: #1c2a40;
+  --muted: #6f7c92;
+  --accent: #4f8ef7;
+  --green: #34b987;
+  --amber: #e8a33b;
+  --red: #e46060;
+  font-family: "Segoe UI", system-ui, -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  background: rgba(250, 252, 255, 0.9);
+  border: 1px solid rgba(231, 236, 244, 0.9);
+  box-shadow: 0 12px 34px rgba(28, 42, 64, 0.18);
+  backdrop-filter: blur(16px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.widgets-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px;
+}
+
+.widgets-brand {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.widgets-head-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 9px;
+  background: #eef2f9;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.icon-btn:hover {
+  background: #e2eafc;
+  color: var(--accent);
+}
+
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e7ecf4;
+  box-shadow: 0 2px 8px rgba(31, 41, 55, 0.04);
+}
+
+.widget h2 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.clock-widget {
+  align-items: center;
+  gap: 0;
+  padding: 12px;
+  background: linear-gradient(135deg, #4f8ef7 0%, #7db8ff 100%);
+  border: 0;
+  color: #fff;
+}
+
+.clock-time {
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.clock-date {
+  font-size: 11.5px;
+  opacity: 0.9;
+}
+
+.mic-widget {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.mic-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: #c9d2e0;
+}
+
+.mic-dot.is-live {
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(52, 185, 135, 0.18);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.mic-dot.is-armed {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(79, 142, 247, 0.2);
+}
+
+.mic-dot.is-error {
+  background: var(--red);
+}
+
+.mic-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mic-text strong {
+  font-size: 12.5px;
+}
+
+.mic-text .muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+
+.timer-row,
+.power-row,
+.weather-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timer-row + .timer-row {
+  margin-top: 4px;
+}
+
+.timer-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.timer-label strong {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timer-left {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.mini-btn {
+  flex: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 3px 8px;
+  background: #eef2f9;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  background: #e2eafc;
+  color: var(--accent);
+}
+
+.power-widget {
+  background: #fff6e8;
+  border-color: #f6e2c0;
+}
+
+.power-widget .power-row strong {
+  color: #a4670f;
+}
+
+.weather-widget {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.weather-icon {
+  font-size: 24px;
+}
+
+.weather-temp {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.weather-city {
+  font-size: 12px;
+}
+
+.last-widget {
+  gap: 2px;
+}
+
+.last-widget strong {
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.last-widget span.muted {
+  font-size: 11.5px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
